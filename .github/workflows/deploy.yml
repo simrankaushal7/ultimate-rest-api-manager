@@ -31,7 +31,7 @@ jobs:
           protocol: ftp
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           local-dir: ./
-          dry-run: true
+          dry-run: false
           exclude: |
             **/.git/**
             **/.git*
