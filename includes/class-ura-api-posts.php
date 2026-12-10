@@ -62,7 +62,7 @@ class URA_API_Posts {
 				),
 			)
 		);
-        
+
 		// Create new post.
 		register_rest_route(
 			'ura/v1',
