@@ -1,0 +1,40 @@
+
+name: Deploy to x10Hosting
+
+on:
+  workflow_run:
+    workflows: ["Ultimate REST API Manager CI"]
+    types:
+      - completed
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Deploy WordPress Plugin
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main branch code
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Deploy plugin through FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftp
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: ./
+          dry-run: true
+          exclude: |
+            **/.git*
+            **/.github/**
+            **/vendor/**
+            composer.json
+            composer.lock
