@@ -1,0 +1,14 @@
+
+{
+    "name": "simrankausal7/ultimate-rest-api-manager",
+    "description": "WordPress REST API Manager plugin",
+    "type": "wordpress-plugin",
+    "require-dev": {
+        "wp-coding-standards/wpcs": "^3.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

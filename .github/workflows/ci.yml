@@ -29,14 +29,12 @@ jobs:
       - name: Check PHP syntax
         run: |
           find . -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+      
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
 
-      - name: Allow Composer plugin
-        run: |
-          composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
-
-      - name: Install WordPress Coding Standards
-        run: |
-          composer require --dev "wp-coding-standards/wpcs:^3.0" --no-interaction
+      - name: Run WordPress Coding Standards
+        run: vendor/bin/phpcs --standard=WordPress --extensions=php --ignore=vendor .
 
       - name: Run WordPress Coding Standards
         run: |
