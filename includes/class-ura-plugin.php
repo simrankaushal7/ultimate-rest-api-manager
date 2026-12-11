@@ -35,6 +35,7 @@ class URA_Plugin {
 	 */
 	private function load_dependencies() {
 		require_once URA_PATH . 'includes/class-ura-api-register.php';
+		require_once URA_PATH . 'includes/class-ura-api-auth.php';
 	}
 
 	/**
@@ -45,5 +46,6 @@ class URA_Plugin {
 	 */
 	private function register_hooks() {
 		new URA_API_Register();
+		new URA_API_AUTH();
 	}
 }
