@@ -62,7 +62,7 @@ class URA_API_AUTH {
 		$email      = $request->get_param( 'email' );
 		$password   = $request->get_param( 'password' );
 		$first_name = $request->get_param( 'first_name' );
-		$last_name  = $request->get_param( 'last_name' )
+		$last_name  = $request->get_param( 'last_name' );
 		// Required fields validation.
 		if (
 			empty( $username ) ||
