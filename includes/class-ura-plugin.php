@@ -39,6 +39,6 @@ class URA_Plugin {
 	 */
 	private function register_hooks() {
 		new URA_API_Register();
-		new URA_AP 	I_AUTH();
+		new URA_API_AUTH();
 	}
 }
