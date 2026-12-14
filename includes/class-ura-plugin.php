@@ -4,18 +4,13 @@
  *
  * @package UltimateRESTAPIManager
  */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
 /**
  * Core plugin orchestrator class.
- *
- * @since 1.0.0
  */
 class URA_Plugin {
-
 	/**
 	 * Execute the plugin initialization.
 	 *
@@ -26,7 +21,6 @@ class URA_Plugin {
 		$this->load_dependencies();
 		$this->register_hooks();
 	}
-
 	/**
 	 * Load required plugin dependencies.
 	 *
@@ -37,7 +31,6 @@ class URA_Plugin {
 		require_once URA_PATH . 'includes/class-ura-api-register.php';
 		require_once URA_PATH . 'includes/class-ura-api-auth.php';
 	}
-
 	/**
 	 * Register plugin hooks and initialize classes.
 	 *
@@ -46,6 +39,6 @@ class URA_Plugin {
 	 */
 	private function register_hooks() {
 		new URA_API_Register();
-		new URA_API_AUTH();
+		new URA_AP 	I_AUTH();
 	}
 }

@@ -4,30 +4,23 @@
  *
  * @package UltimateRESTAPIManager
  */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
 /**
- * Handles REST API endpoints for user authentication and registration.
+ * REST API endpoints for user authentication and registration.
  *
  * @since 1.0.0
  */
 class URA_API_AUTH {
-
 	/**
 	 * Constructor.
 	 *
 	 * @since 1.0.0
 	 */
 	public function __construct() {
-		add_action(
-			'rest_api_init',
-			array( $this, 'register_route' )
-		);
+		add_action('rest_api_init',array( $this, 'register_route' ));
 	}
-
 	/**
 	 * Register authentication REST API routes.
 	 *
@@ -35,6 +28,7 @@ class URA_API_AUTH {
 	 * @return void
 	 */
 	public function register_route() {
+		// Register endpoint.
 		register_rest_route(
 			'ura/v1',
 			'/register',
@@ -44,8 +38,17 @@ class URA_API_AUTH {
 				'permission_callback' => '__return_true',
 			)
 		);
+		// Login endpoint.
+		register_rest_route(
+			'ura/v1',
+			'/login',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'login_user' ),
+				'permission_callback' => '__return_true',
+			)
+		);
 	}
-
 	/**
 	 * Register a new WordPress user.
 	 *
@@ -59,8 +62,7 @@ class URA_API_AUTH {
 		$email      = $request->get_param( 'email' );
 		$password   = $request->get_param( 'password' );
 		$first_name = $request->get_param( 'first_name' );
-		$last_name  = $request->get_param( 'last_name' );
-
+		$last_name  = $request->get_param( 'last_name' )
 		// Required fields validation.
 		if (
 			empty( $username ) ||
@@ -165,6 +167,61 @@ class URA_API_AUTH {
 				),
 			),
 			201
+		);
+	}
+
+	/**
+	 * Authenticate user and generate API token.
+	 *
+	 * @since 1.0.0
+	 * @param WP_REST_Request $request Request object.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function login_user( $request ) {
+		// Username and Password
+		$username = $request->get_param( 'username' );
+		$password = $request->get_param( 'password' );
+
+		// Required fields validation.
+		if ( empty( $username ) || empty( $password ) ) {
+			return new WP_Error(
+				'missing_credentials',
+				__( 'Username (or email) and password are required.', 'ultimate-rest-api-manager' ),
+				array( 'status' => 400 )
+			);
+		}
+		$username = sanitize_text_field( $username );
+		$user = wp_authenticate( $username, $password );
+
+		if ( is_wp_error( $user ) ) {
+			return new WP_Error(
+				'invalid_credentials',
+				__( 'Invalid username/email or password.', 'ultimate-rest-api-manager' ),
+				array( 'status' => 401 )
+			);
+		}
+		// Token Generate and Update
+		$token = bin2hex( random_bytes( 32 ) );
+		update_user_meta( $user->ID, '_ura_api_token', hash( 'sha256', $token ) );
+		update_user_meta( $user->ID, '_ura_token_expires', time() + ( DAY_IN_SECONDS * 7 ) ); // 7 days validity.
+
+		return new WP_REST_Response(
+			array(
+				'success' => true,
+				'message' => __( 'Login successful.', 'ultimate-rest-api-manager' ),
+				'data'    => array(
+					'token'      => $token,
+					'expires_in' => DAY_IN_SECONDS * 7,
+					'user'       => array(
+						'id'           => $user->ID,
+						'username'     => $user->user_login,
+						'email'        => $user->user_email,
+						'display_name' => $user->display_name,
+						'roles'        => $user->roles,
+					),
+				),
+			),
+			200
 		);
 	}
 }
