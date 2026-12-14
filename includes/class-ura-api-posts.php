@@ -156,7 +156,7 @@ class URA_API_Posts {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function create_post( $request ) {
-		// Get post data From $request and Sanitize
+		// Get post data From $request and Sanitize.
 		$post_data = array(
 			'post_title'   => sanitize_text_field(
 				$request->get_param( 'title' )
@@ -167,7 +167,7 @@ class URA_API_Posts {
 			'post_status'  => 'draft',
 			'post_type'    => 'post',
 		);
-		// Insert New Post 
+		// Insert New Post.
 		$post_id = wp_insert_post( $post_data, true );
 
 		if ( is_wp_error( $post_id ) ) {

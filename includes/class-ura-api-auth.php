@@ -178,7 +178,7 @@ class URA_API_AUTH {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function login_user( $request ) {
-		// Username and Password
+		// Username and Password.
 		$username = $request->get_param( 'username' );
 		$password = $request->get_param( 'password' );
 
@@ -200,7 +200,7 @@ class URA_API_AUTH {
 				array( 'status' => 401 )
 			);
 		}
-		// Token Generate and Update
+		// Token Generate and Update.
 		$token = bin2hex( random_bytes( 32 ) );
 		update_user_meta( $user->ID, '_ura_api_token', hash( 'sha256', $token ) );
 		update_user_meta( $user->ID, '_ura_token_expires', time() + ( DAY_IN_SECONDS * 7 ) ); // 7 days validity.
