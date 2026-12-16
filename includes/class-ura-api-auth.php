@@ -383,7 +383,7 @@ class URA_API_AUTH {
 			wp_specialchars_decode( get_option( 'blogname' ), ENT_QUOTES )
 		);
 
-		$message  = sprintf(
+		$message = sprintf(
 			/* translators: %s: User display name */
 			__( 'Hi %s,', 'ultimate-rest-api-manager' ),
 			$user->display_name
