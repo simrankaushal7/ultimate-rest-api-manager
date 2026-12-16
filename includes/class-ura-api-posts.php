@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Handles REST API endpoints for posts.
+ * REST API endpoints for posts.
  *
  * @since 1.0.0
  */
@@ -22,10 +22,7 @@ class URA_API_Posts {
 	 * @since 1.0.0
 	 */
 	public function __construct() {
-		add_action(
-			'rest_api_init',
-			array( $this, 'register_routes' )
-		);
+		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 	}
 
 	/**
@@ -133,9 +130,11 @@ class URA_API_Posts {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function get_single_post( $request ) {
+		// Get post and post id.
 		$post_id = absint( $request['id'] );
 		$post    = get_post( $post_id );
 
+		// Validate post.
 		if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status ) {
 			return new WP_Error(
 				'post_not_found',
@@ -166,6 +165,7 @@ class URA_API_Posts {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function create_post( $request ) {
+		// Get post data from request and sanitize.
 		$post_data = array(
 			'post_title'   => sanitize_text_field(
 				$request->get_param( 'title' )
@@ -177,6 +177,7 @@ class URA_API_Posts {
 			'post_type'    => 'post',
 		);
 
+		// Insert new post.
 		$post_id = wp_insert_post( $post_data, true );
 
 		if ( is_wp_error( $post_id ) ) {

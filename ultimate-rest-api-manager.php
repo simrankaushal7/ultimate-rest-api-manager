@@ -24,7 +24,7 @@ define( 'URA_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
  * Load plugin main class.
  */
 require_once URA_PATH . 'includes/class-ura-plugin.php';
-
+require_once URA_PATH . 'includes/class-ura-api-auth.php';
 /**
  * Begins execution of the plugin.
  *
