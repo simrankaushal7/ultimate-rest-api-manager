@@ -69,6 +69,7 @@ class URA_API_AUTH {
 				'args'                => $this->get_login_args(),
 			)
 		);
+
 		// Forgot password endpoint.
 		register_rest_route(
 			'ura/v1',
@@ -80,7 +81,7 @@ class URA_API_AUTH {
 				'args'                => $this->get_forgot_args(),
 			)
 		);
-		}
+	}
 
 	/**
 	 * Define schema arguments for /register route.
@@ -157,6 +158,7 @@ class URA_API_AUTH {
 			),
 		);
 	}
+
 	/**
 	 * Define schema arguments for /forgot-password route.
 	 *
@@ -166,13 +168,13 @@ class URA_API_AUTH {
 	private function get_forgot_args() {
 		return array(
 			'email' => array(
-						'required'          => true,
-						'type'              => 'string',
-						'format'            => 'email',
-						'description'       => __( 'Registered email address.', 'ultimate-rest-api-manager' ),
-						'sanitize_callback' => 'sanitize_email',
-						'validate_callback' => 'is_email',
-					),
+				'required'          => true,
+				'type'              => 'string',
+				'format'            => 'email',
+				'description'       => __( 'Registered email address.', 'ultimate-rest-api-manager' ),
+				'sanitize_callback' => 'sanitize_email',
+				'validate_callback' => 'is_email',
+			),
 		);
 	}
 
@@ -340,7 +342,6 @@ class URA_API_AUTH {
 			200
 		);
 	}
-
 
 	/**
 	 * Handle forgot password request and generate password reset key.
