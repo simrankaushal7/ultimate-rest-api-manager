@@ -77,7 +77,7 @@ class URA_API_AUTH {
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'forgot_password' ),
 				'permission_callback' => '__return_true',
-				'args'                => => $this->get_forgot_args(),
+				'args'                => $this->get_forgot_args(),
 			)
 		);
 		}
