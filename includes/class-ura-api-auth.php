@@ -157,13 +157,13 @@ class URA_API_AUTH {
 			),
 		);
 	}
-    /**
+	/**
 	 * Define schema arguments for /forgot-password route.
 	 *
 	 * @since 1.0.0
 	 * @return array
 	 */
-    private function get_forgot_args() {
+	private function get_forgot_args() {
 		return array(
 			'email' => array(
 						'required'          => true,
