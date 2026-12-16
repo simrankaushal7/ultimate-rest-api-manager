@@ -4,27 +4,23 @@
  *
  * @package UltimateRESTAPIManager
  */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
 /**
  * REST API endpoints for posts.
  *
  * @since 1.0.0
  */
 class URA_API_Posts {
-
 	/**
 	 * Constructor.
 	 *
 	 * @since 1.0.0
 	 */
 	public function __construct() {
-		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+		add_action('rest_api_init',array( $this, 'register_routes' ));
 	}
-
 	/**
 	 * Register post routes.
 	 *
@@ -42,7 +38,6 @@ class URA_API_Posts {
 				'permission_callback' => '__return_true',
 			)
 		);
-
 		// Get single post.
 		register_rest_route(
 			'ura/v1',
@@ -59,7 +54,6 @@ class URA_API_Posts {
 				),
 			)
 		);
-
 		// Create new post.
 		register_rest_route(
 			'ura/v1',
@@ -97,9 +91,7 @@ class URA_API_Posts {
 				'posts_per_page' => 10,
 			)
 		);
-
 		$posts = array();
-
 		foreach ( $query->posts as $post ) {
 			$posts[] = array(
 				'id'      => $post->ID,
@@ -111,7 +103,6 @@ class URA_API_Posts {
 				'date'    => $post->post_date,
 			);
 		}
-
 		return new WP_REST_Response(
 			array(
 				'success' => true,
@@ -165,7 +156,7 @@ class URA_API_Posts {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function create_post( $request ) {
-		// Get post data from request and sanitize.
+		// Get post data From $request and Sanitize.
 		$post_data = array(
 			'post_title'   => sanitize_text_field(
 				$request->get_param( 'title' )
@@ -176,8 +167,7 @@ class URA_API_Posts {
 			'post_status'  => 'draft',
 			'post_type'    => 'post',
 		);
-
-		// Insert new post.
+		// Insert New Post.
 		$post_id = wp_insert_post( $post_data, true );
 
 		if ( is_wp_error( $post_id ) ) {
