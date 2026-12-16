@@ -64,7 +64,7 @@ class URA_API_Menus {
 	}
 
 	/**
-	 * Get all registered menu locations and their assigned menu info.
+	 * Get all registered menu locations, their assigned menu info, and nested items.
 	 *
 	 * @since 1.0.0
 	 * @return WP_REST_Response
@@ -77,7 +77,9 @@ class URA_API_Menus {
 		foreach ( $registered_menus as $location_slug => $description ) {
 			$assigned_menu = null;
 			if ( isset( $menu_locations[ $location_slug ] ) && $menu_locations[ $location_slug ] > 0 ) {
-				$menu_obj = wp_get_nav_menu_object( $menu_locations[ $location_slug ] );
+				$menu_id    = absint( $menu_locations[ $location_slug ] );
+				$menu_obj   = wp_get_nav_menu_object( $menu_id );
+				$menu_items = wp_get_nav_menu_items( $menu_id );
 
 				if ( $menu_obj ) {
 					$assigned_menu = array(
@@ -85,6 +87,7 @@ class URA_API_Menus {
 						'name'  => sanitize_text_field( $menu_obj->name ),
 						'slug'  => sanitize_key( $menu_obj->slug ),
 						'count' => absint( $menu_obj->count ),
+						'items' => is_array( $menu_items ) ? $this->build_menu_tree( $menu_items ) : array(),
 					);
 				}
 			}
